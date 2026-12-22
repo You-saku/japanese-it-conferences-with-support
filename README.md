@@ -30,3 +30,14 @@ pnpm dev
 ```sh
 pnpm build
 ```
+
+## カンファレンス掲載の追加
+
+1. Issue の「カンファレンスの参加支援」テンプレートを選び、現行データと同じ6項目の JSON を記入。
+2. 公式情報・募集状況を確認し、リポジトリ所有者が `approved` ラベルを付ける（初回はラベルを作成）。
+3. GitHub Actions が形式を検証し、`src/data/conferences.json` のみを更新するPRを作成。
+4. PRをレビューしてマージ。公開ページは既存のデプロイワークフローで更新される。
+
+初回のみ **Settings → Actions → General → Workflow permissions** で GitHub Actions に pull request の作成を許可する。ワークフローは自動マージしない。既存掲載と同一のデータはスキップし、同じ支援に異なる内容がある場合はエラーにする。募集終了など既存データの修正は別途レビューする。
+
+ローカル（Node.js 22.16.0）でスクリプトをテスト: `node --experimental-strip-types --test scripts/add-conference.test.mts`
