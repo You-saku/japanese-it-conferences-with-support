@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseIssue, appendRecords } from './add-conference.mjs';
+import { parseIssue, appendRecords, type Conference } from './add-conference.mts';
 
-const record = {
+const record: Conference = {
   name: 'Example 2027',
   siteUrl: 'https://example.com/',
   supportName: '学生支援',
@@ -10,7 +10,7 @@ const record = {
   deadline: '売り切れ次第',
   eventDate: '2027/02/13'
 };
-const body = value => '## 掲載データ\n\n```json\n' + JSON.stringify(value) + '\n```\n\n## 補足\n';
+const body = (value: unknown) => '## 掲載データ\n\n```json\n' + JSON.stringify(value) + '\n```\n\n## 補足\n';
 
 test('parse single object and array', () => {
   assert.deepEqual(parseIssue(body(record)), [record]);

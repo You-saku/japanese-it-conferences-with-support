@@ -36,8 +36,8 @@ jobs:
             echo "An open PR already exists."
             exit 0
           fi
-          node --test scripts/add-conference.test.mjs
-          node scripts/add-conference.mjs
+          node --test scripts/add-conference.test.mts
+          node scripts/add-conference.mts
           if git diff --quiet -- src/data/conferences.json; then
             echo "Already listed; no change."
             exit 0

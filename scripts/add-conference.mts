@@ -1,32 +1,41 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-const keys = ['name', 'siteUrl', 'supportName', 'supportUrl', 'deadline', 'eventDate'];
+const keys = ['name', 'siteUrl', 'supportName', 'supportUrl', 'deadline', 'eventDate'] as const;
+export type Conference = Record<(typeof keys)[number], string>;
 
-export function parseIssue(body) {
+export function parseIssue(body: unknown): Conference[] {
   if (typeof body !== 'string') throw new Error('Issue body is missing');
   const blocks = [...body.matchAll(/^```json[ \t]*\r?\n([\s\S]*?)^\s*```[ \t]*$/gm)];
   if (blocks.length !== 1) throw new Error('Exactly one JSON code block is required');
-  const value = JSON.parse(blocks[0][1]);
-  const records = Array.isArray(value) ? value : [value];
+  const value: unknown = JSON.parse(blocks[0][1]);
+  const records: unknown[] = Array.isArray(value) ? value : [value];
   if (records.length === 0 || records.length > 20) throw new Error('Expected 1–20 support records');
   return records.map(validate);
 }
 
-function validate(record) {
+function validate(record: unknown): Conference {
   if (!record || typeof record !== 'object' || Array.isArray(record) ||
       Object.keys(record).length !== keys.length || !keys.every(key => Object.hasOwn(record, key))) {
     throw new Error('Expected exactly the six conference fields');
   }
-  const result = {};
-  for (const key of keys) {
-    const value = record[key];
+  const fields = record as Record<string, unknown>;
+  const readField = (key: keyof Conference): string => {
+    const value = fields[key];
     if (typeof value !== 'string' || value.trim().length === 0 || value.length > 2048 || /[\x00-\x1f\x7f]/.test(value)) {
       throw new Error('Invalid ' + key);
     }
-    result[key] = value.trim();
-  }
-  for (const key of ['siteUrl', 'supportUrl']) {
+    return value.trim();
+  };
+  const result: Conference = {
+    name: readField('name'),
+    siteUrl: readField('siteUrl'),
+    supportName: readField('supportName'),
+    supportUrl: readField('supportUrl'),
+    deadline: readField('deadline'),
+    eventDate: readField('eventDate')
+  };
+  for (const key of ['siteUrl', 'supportUrl'] as const) {
     const url = new URL(result[key]);
     if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Expected HTTPS URL: ' + key);
   }
@@ -38,17 +47,17 @@ function validate(record) {
   return result;
 }
 
-function validDate(year, month, day) {
+function validDate(year: string, month: string, day: string): boolean {
   const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
   return date.getUTCFullYear() === Number(year) &&
     date.getUTCMonth() + 1 === Number(month) && date.getUTCDate() === Number(day);
 }
 
-function key(record) {
+function key(record: Conference): string {
   return JSON.stringify([record.name, record.supportName, record.eventDate]);
 }
 
-export function appendRecords(existing, incoming) {
+export function appendRecords(existing: unknown, incoming: unknown[]): Conference[] {
   if (!Array.isArray(existing)) throw new Error('Existing data must be an array');
   const updated = existing.map(validate);
   const seen = new Map(updated.map(record => [key(record), record]));
@@ -67,9 +76,10 @@ export function appendRecords(existing, incoming) {
 async function main() {
   const eventPath = process.env.GITHUB_EVENT_PATH;
   if (!eventPath) throw new Error('GITHUB_EVENT_PATH is required');
-  const event = JSON.parse(await readFile(eventPath, 'utf8'));
+  const event: { issue?: { body?: unknown } } = JSON.parse(await readFile(eventPath, 'utf8'));
   const path = new URL('../src/data/conferences.json', import.meta.url);
-  const existing = JSON.parse(await readFile(path, 'utf8'));
+  const existing: unknown = JSON.parse(await readFile(path, 'utf8'));
+  if (!Array.isArray(existing)) throw new Error('Existing data must be an array');
   const updated = appendRecords(existing, parseIssue(event.issue?.body));
   if (updated.length !== existing.length) {
     await writeFile(path, JSON.stringify(updated, null, 2) + '\n');

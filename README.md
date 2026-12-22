@@ -40,4 +40,4 @@ pnpm build
 
 初回のみ **Settings → Actions → General → Workflow permissions** で GitHub Actions に pull request の作成を許可する。ワークフローは自動マージしない。既存掲載と同一のデータはスキップし、同じ支援に異なる内容がある場合はエラーにする。募集終了など既存データの修正は別途レビューする。
 
-ローカルでスクリプトをテスト: `node --test scripts/add-conference.test.mjs`
+ローカル（Node.js 22.16.0）でスクリプトをテスト: `node --experimental-strip-types --test scripts/add-conference.test.mts`
