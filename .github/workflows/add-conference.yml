@@ -1,0 +1,55 @@
+name: Create listing PR
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: conference-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  create-pr:
+    # Only the repository owner can approve a listing.
+    if: github.event.label.name == 'approved' && github.actor == github.repository_owner && contains(github.event.issue.labels.*.name, 'conference')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate listing and create PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          branch="conference/issue-${ISSUE_NUMBER}"
+          if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            echo "An open PR already exists."
+            exit 0
+          fi
+          node --test scripts/add-conference.test.mjs
+          node scripts/add-conference.mjs
+          if git diff --quiet -- src/data/conferences.json; then
+            echo "Already listed; no change."
+            exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            echo "Branch already exists. Review it before retrying."
+            exit 1
+          fi
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/conferences.json
+          git commit -m "Add conference support from issue #${ISSUE_NUMBER}"
+          git push origin "$branch"
+          gh pr create --base "$BASE_BRANCH" --head "$branch" --title "Add conference support (#${ISSUE_NUMBER})" --body "Closes #${ISSUE_NUMBER}"
