@@ -11,7 +11,12 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 				<div class="hero-top">
 					<p class="eyebrow">Japanese IT Conferences With Support</p>
 					<div class="hero-actions">
-						<button class="icon-button" type="button" data-theme-toggle aria-label="ダークモードに切り替える">
+						<button
+							class="icon-button"
+							type="button"
+							data-theme-toggle
+							aria-label="ダークモードに切り替える"
+						>
 							<svg class="icon-moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
 								<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
 							</svg>
@@ -32,12 +37,16 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 					</div>
 				</div>
 				<h1>参加支援がある日本のITカンファレンス</h1>
-				<p class="lead">参加支援や学生向けチケットのあるカンファレンスを、ひと目で追える形でまとめています。</p>
+				<p class="lead">
+					参加支援や学生向けチケットのあるカンファレンスを、ひと目で追える形でまとめています。
+				</p>
 			</div>
 
 			<div class="hero-meta">
 				<p class="current-time-label">現在時刻</p>
-				<p class="current-time" data-current-time>--</p>
+				<p class="current-time" data-current-time>
+					--
+				</p>
 			</div>
 		</section>
 
@@ -60,26 +69,24 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 						</tr>
 					</thead>
 					<tbody>
-						{
-							conferences.map((conference) => (
-								<tr>
-									<td>{conference.name}</td>
-									<td>
-										<a href={conference.siteUrl} target="_blank" rel="noreferrer">
-											{conference.siteUrl}
-										</a>
-									</td>
-									<td>{conference.supportName}</td>
-									<td>
-										<a href={conference.supportUrl} target="_blank" rel="noreferrer">
-											{conference.supportUrl}
-										</a>
-									</td>
-									<td>{conference.deadline}</td>
-									<td>{conference.eventDate}</td>
-								</tr>
-							))
-						}
+						{conferences.map((conference) => (
+							<tr>
+								<td>{conference.name}</td>
+								<td>
+									<a href={conference.siteUrl} target="_blank" rel="noreferrer">
+										{conference.siteUrl}
+									</a>
+								</td>
+								<td>{conference.supportName}</td>
+								<td>
+									<a href={conference.supportUrl} target="_blank" rel="noreferrer">
+										{conference.supportUrl}
+									</a>
+								</td>
+								<td>{conference.deadline}</td>
+								<td>{conference.eventDate}</td>
+							</tr>
+						))}
 					</tbody>
 				</table>
 			</div>
@@ -165,8 +172,7 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 
 	#container {
 		font-family:
-			Inter, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Helvetica Neue', Arial,
-			sans-serif;
+			Inter, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Helvetica Neue', Arial, sans-serif;
 		min-height: 100%;
 		color: var(--text-strong);
 	}

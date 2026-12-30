@@ -32,13 +32,16 @@ const ogImageAlt = '参加支援がある日本のITカンファレンス';
 				if (!theme) {
 					try {
 						theme = localStorage.getItem('theme');
-					} catch {}
+					} catch {
+						// 保存した設定を読めない環境では、OSの設定に合わせる
+					}
 				}
 				if (theme !== 'light' && theme !== 'dark') {
 					theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 				}
 				document.documentElement.dataset.theme = theme;
-				document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#14201b' : '#e6f0e9';
+				document.querySelector('meta[name="theme-color"]').content =
+					theme === 'dark' ? '#14201b' : '#e6f0e9';
 			};
 			window.applyTheme();
 		</script>

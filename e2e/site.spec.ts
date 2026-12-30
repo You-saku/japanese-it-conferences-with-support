@@ -26,7 +26,9 @@ test('ページと読み込むファイルに404がなく、一覧が表示さ�
 	const brokenImages = await page
 		.locator('img')
 		.evaluateAll((images) =>
-			(images as HTMLImageElement[]).filter((i) => !i.complete || !i.naturalWidth).map((i) => i.src),
+			(images as HTMLImageElement[])
+				.filter((i) => !i.complete || !i.naturalWidth)
+				.map((i) => i.src),
 		);
 	expect(brokenImages).toEqual([]);
 	expect(failures).toEqual([]);
@@ -60,8 +62,12 @@ test('OGP画像が公開URLの絶対パスで、宣言どおりのサイズで�
 	expect(response.status()).toBe(200);
 	expect(response.headers()['content-type']).toBe('image/png');
 	const png = await response.body();
-	expect(String(png.readUInt32BE(16))).toBe(await metaContent(page, 'meta[property="og:image:width"]'));
-	expect(String(png.readUInt32BE(20))).toBe(await metaContent(page, 'meta[property="og:image:height"]'));
+	expect(String(png.readUInt32BE(16))).toBe(
+		await metaContent(page, 'meta[property="og:image:width"]'),
+	);
+	expect(String(png.readUInt32BE(20))).toBe(
+		await metaContent(page, 'meta[property="og:image:height"]'),
+	);
 });
 
 for (const width of [320, 390, 768]) {
@@ -70,7 +76,9 @@ for (const width of [320, 390, 768]) {
 		await page.goto('./');
 		const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
 		expect(pageWidth).toBeLessThanOrEqual(width);
-		await expect(page.getByRole('link', { name: 'GitHubリポジトリを開く' })).toBeInViewport({ ratio: 1 });
+		await expect(page.getByRole('link', { name: 'GitHubリポジトリを開く' })).toBeInViewport({
+			ratio: 1,
+		});
 		await expect(page.locator('[data-theme-toggle]')).toBeInViewport({ ratio: 1 });
 
 		const lastHeader = page.locator('thead th').last();
@@ -80,7 +88,9 @@ for (const width of [320, 390, 768]) {
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
-	test(`${colorScheme}モードで背景が切り替わり、文字を読めるコントラストがある`, async ({ page }) => {
+	test(`${colorScheme}モードで背景が切り替わり、文字を読めるコントラストがある`, async ({
+		page,
+	}) => {
 		await page.emulateMedia({ colorScheme });
 		await page.goto('./');
 
@@ -98,7 +108,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				const color = getComputedStyle(element).backgroundColor;
 				return rgb(color)[3] === 0 ? backgroundOf(element.parentElement) : color;
 			};
-			const selectors = ['.eyebrow', 'h1', '.lead', '.current-time-label', '.current-time', 'h2', 'th', 'td', 'td a'];
+			const selectors = [
+				'.eyebrow',
+				'h1',
+				'.lead',
+				'.current-time-label',
+				'.current-time',
+				'h2',
+				'th',
+				'td',
+				'td a',
+			];
 			return {
 				pageLuminance: luminance(getComputedStyle(document.body).backgroundColor),
 				ratios: selectors.map((selector) => {
