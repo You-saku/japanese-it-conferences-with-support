@@ -122,6 +122,8 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 		margin: 0 auto;
 		padding: 56px 20px 40px;
 		display: grid;
+		/* 表の最小幅でカードごと広がらないようにする */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 24px;
 	}
 

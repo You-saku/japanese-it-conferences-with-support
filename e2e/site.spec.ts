@@ -63,3 +63,16 @@ test('OGP画像が公開URLの絶対パスで、宣言どおりのサイズで�
 	expect(String(png.readUInt32BE(16))).toBe(await metaContent(page, 'meta[property="og:image:width"]'));
 	expect(String(png.readUInt32BE(20))).toBe(await metaContent(page, 'meta[property="og:image:height"]'));
 });
+
+for (const width of [320, 390, 768]) {
+	test(`幅${width}pxで画面からはみ出さず、表だけが横にスクロールする`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 844 });
+		await page.goto('./');
+		const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+		expect(pageWidth).toBeLessThanOrEqual(width);
+
+		const lastHeader = page.locator('thead th').last();
+		await lastHeader.scrollIntoViewIfNeeded();
+		await expect(lastHeader).toBeInViewport({ ratio: 1 });
+	});
+}
