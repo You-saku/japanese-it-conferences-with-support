@@ -1,12 +1,8 @@
 ---
-import background from '../assets/background.svg';
-
 import conferences from '../data/conferences.json';
 ---
 
 <div id="container">
-	<img id="background" src={background.src} alt="" fetchpriority="high" />
-
 	<main class="page">
 		<section class="hero box">
 			<div class="hero-copy">
@@ -104,24 +100,21 @@ import conferences from '../data/conferences.json';
 </script>
 
 <style>
+	/* 応援してもらえる安心感を、淡いグリーンとコーラルで表す。design/ogp.html と favicon.svg も同じ色 */
 	:root {
-		--text-strong: #111827;
-		--text-muted: #4b5563;
-		--surface: rgba(255, 255, 255, 0.82);
-		--surface-strong: rgba(255, 255, 255, 0.94);
-		--border-soft: rgba(255, 255, 255, 0.7);
-		--shadow-soft: 0 24px 80px rgba(129, 28, 103, 0.12);
-		--accent-start: #3245ff;
-		--accent-end: #bc52ee;
+		--text-strong: #24433a;
+		--text-muted: #50635c;
+		--page: #e6f0e9;
+		--surface: #ffffff;
+		--surface-soft: #f3f8f4;
+		--border-soft: #d3e2d8;
+		--accent: #2f6b57;
+		--accent-strong: #245444;
+		--heart: #e58a72;
 	}
 
-	#background {
-		position: fixed;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		z-index: -1;
-		filter: blur(100px);
+	:global(body) {
+		background: var(--page);
 	}
 
 	#container {
@@ -146,8 +139,6 @@ import conferences from '../data/conferences.json';
 		background: var(--surface);
 		border: 1px solid var(--border-soft);
 		border-radius: 24px;
-		backdrop-filter: blur(40px);
-		box-shadow: var(--shadow-soft);
 	}
 
 	.hero {
@@ -163,7 +154,7 @@ import conferences from '../data/conferences.json';
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: #7c3aed;
+		color: var(--accent);
 	}
 
 	h1 {
@@ -184,8 +175,7 @@ import conferences from '../data/conferences.json';
 	.hero-meta {
 		padding: 20px;
 		border-radius: 20px;
-		background: var(--surface-strong);
-		border: 1px solid rgba(255, 255, 255, 0.88);
+		background: var(--surface-soft);
 	}
 
 	.current-time-label {
@@ -216,28 +206,31 @@ import conferences from '../data/conferences.json';
 		padding: 12px 16px;
 		border-radius: 12px;
 		text-decoration: none;
-		transition:
-			transform 0.2s ease,
-			box-shadow 0.2s ease,
-			color 0.2s ease;
+		transition: background-color 0.2s ease;
 	}
 
 	.button {
 		color: white;
-		background: linear-gradient(83.21deg, var(--accent-start) 0%, var(--accent-end) 100%);
-		box-shadow:
-			inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-			inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+		background: var(--accent);
 	}
 
 	.subtle-link {
-		color: var(--text-strong);
-		background: rgba(255, 255, 255, 0.75);
+		color: var(--accent);
+		background: var(--surface);
+		box-shadow: inset 0 0 0 1px var(--border-soft);
 	}
 
-	.button:hover,
+	.button:hover {
+		background: var(--accent-strong);
+	}
+
 	.subtle-link:hover {
-		transform: translateY(-1px);
+		background: var(--page);
+	}
+
+	a:focus-visible {
+		outline: 3px solid var(--heart);
+		outline-offset: 2px;
 	}
 
 	.table-card {
@@ -262,7 +255,6 @@ import conferences from '../data/conferences.json';
 		width: 100%;
 		border-collapse: collapse;
 		min-width: 920px;
-		background: rgba(255, 255, 255, 0.72);
 	}
 
 	th,
@@ -270,12 +262,12 @@ import conferences from '../data/conferences.json';
 		padding: 14px 16px;
 		text-align: left;
 		vertical-align: top;
-		border-bottom: 1px solid rgba(203, 213, 225, 0.7);
+		border-bottom: 1px solid var(--border-soft);
 	}
 
 	th {
 		font-size: 0.92rem;
-		background: rgba(248, 250, 252, 0.92);
+		background: var(--surface-soft);
 	}
 
 	td {
@@ -285,7 +277,7 @@ import conferences from '../data/conferences.json';
 	}
 
 	a {
-		color: #4338ca;
+		color: var(--accent);
 		word-break: break-word;
 	}
 
