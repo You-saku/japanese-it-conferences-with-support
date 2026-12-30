@@ -15,6 +15,10 @@ permissions:
   id-token: write
 
 jobs:
+  # 自動作成されたPRではE2Eが起動しないため、デプロイ前にも必ず実行する
+  e2e:
+    uses: ./.github/workflows/e2e.yml
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +35,7 @@ jobs:
           # PUBLIC_POKEAPI: 'https://pokeapi.co/api/v2' # 変数の値にはシングルクォートを使用してください。（オプション）
 
   deploy:
-    needs: build
+    needs: [build, e2e]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
