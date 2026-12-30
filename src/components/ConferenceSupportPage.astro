@@ -8,7 +8,18 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 	<main class="page">
 		<section class="hero box">
 			<div class="hero-copy">
-				<p class="eyebrow">Japanese IT Conferences With Support</p>
+				<div class="hero-top">
+					<p class="eyebrow">Japanese IT Conferences With Support</p>
+					<a
+						class="icon-button"
+						href="https://github.com/You-saku/japanese-it-conferences-with-support"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="GitHubリポジトリを開く"
+					>
+						<img src={githubIcon} alt="" width="28" height="28" />
+					</a>
+				</div>
 				<h1>参加支援がある日本のITカンファレンス</h1>
 				<p class="lead">参加支援や学生向けチケットのあるカンファレンスを、ひと目で追える形でまとめています。</p>
 			</div>
@@ -16,15 +27,6 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 			<div class="hero-meta">
 				<p class="current-time-label">現在時刻</p>
 				<p class="current-time" data-current-time>--</p>
-				<a
-					class="icon-button"
-					href="https://github.com/You-saku/japanese-it-conferences-with-support"
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="GitHubリポジトリを開く"
-				>
-					<img src={githubIcon} alt="" width="28" height="28" />
-				</a>
 			</div>
 		</section>
 
@@ -140,8 +142,16 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 		align-items: end;
 	}
 
+	.hero-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 12px;
+	}
+
 	.eyebrow {
-		margin: 0 0 12px;
+		margin: 0;
 		font-size: 0.85rem;
 		font-weight: 700;
 		letter-spacing: 0.08em;
@@ -187,9 +197,9 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		flex-shrink: 0;
 		width: 48px;
 		height: 48px;
-		margin-top: 16px;
 		border: 1px solid var(--border-soft);
 		border-radius: 50%;
 		background: var(--surface);
