@@ -26,6 +26,22 @@ const ogImageAlt = '参加支援がある日本のITカンファレンス';
 		<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
 		<link rel="canonical" href={pageUrl} />
 		<meta name="theme-color" content="#e6f0e9" />
+		<script is:inline>
+			// 表示時のちらつきを防ぐため、描画前にテーマを決める
+			window.applyTheme = (theme) => {
+				if (!theme) {
+					try {
+						theme = localStorage.getItem('theme');
+					} catch {}
+				}
+				if (theme !== 'light' && theme !== 'dark') {
+					theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				}
+				document.documentElement.dataset.theme = theme;
+				document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#14201b' : '#e6f0e9';
+			};
+			window.applyTheme();
+		</script>
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<meta property="og:title" content={title} />

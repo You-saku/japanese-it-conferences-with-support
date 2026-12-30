@@ -71,9 +71,67 @@ for (const width of [320, 390, 768]) {
 		const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
 		expect(pageWidth).toBeLessThanOrEqual(width);
 		await expect(page.getByRole('link', { name: 'GitHubリポジトリを開く' })).toBeInViewport({ ratio: 1 });
+		await expect(page.locator('[data-theme-toggle]')).toBeInViewport({ ratio: 1 });
 
 		const lastHeader = page.locator('thead th').last();
 		await lastHeader.scrollIntoViewIfNeeded();
 		await expect(lastHeader).toBeInViewport({ ratio: 1 });
 	});
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+	test(`${colorScheme}モードで背景が切り替わり、文字を読めるコントラストがある`, async ({ page }) => {
+		await page.emulateMedia({ colorScheme });
+		await page.goto('./');
+
+		const { pageLuminance, ratios } = await page.evaluate(() => {
+			const rgb = (color: string) => (color.match(/[\d.]+/g) ?? []).map(Number);
+			const luminance = (color: string) => {
+				const [r, g, b] = rgb(color).map((v) => {
+					const c = v / 255;
+					return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+				});
+				return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+			};
+			const backgroundOf = (element: Element | null): string => {
+				if (!element) return 'rgb(255, 255, 255)';
+				const color = getComputedStyle(element).backgroundColor;
+				return rgb(color)[3] === 0 ? backgroundOf(element.parentElement) : color;
+			};
+			const selectors = ['.eyebrow', 'h1', '.lead', '.current-time-label', '.current-time', 'h2', 'th', 'td', 'td a'];
+			return {
+				pageLuminance: luminance(getComputedStyle(document.body).backgroundColor),
+				ratios: selectors.map((selector) => {
+					const element = document.querySelector(selector)!;
+					const [light, dark] = [
+						luminance(getComputedStyle(element).color),
+						luminance(backgroundOf(element)),
+					].sort((a, b) => b - a);
+					return { selector, ratio: (light + 0.05) / (dark + 0.05) };
+				}),
+			};
+		});
+
+		expect(pageLuminance > 0.5).toBe(colorScheme === 'light');
+		// WCAG AA
+		expect(ratios.filter(({ ratio }) => ratio < 4.5)).toEqual([]);
+	});
+}
+
+test('ボタンでテーマを切り替えられ、再読み込みしても保持される', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'light' });
+	await page.goto('./');
+	const html = page.locator('html');
+	await expect(html).toHaveAttribute('data-theme', 'light');
+
+	await page.getByRole('button', { name: 'ダークモードに切り替える' }).click();
+	await expect(html).toHaveAttribute('data-theme', 'dark');
+	await page.reload();
+	await expect(html).toHaveAttribute('data-theme', 'dark');
+
+	// OSと同じ設定に戻すと、再びOSの変更に追従する
+	await page.getByRole('button', { name: 'ライトモードに切り替える' }).click();
+	await expect(html).toHaveAttribute('data-theme', 'light');
+	await page.emulateMedia({ colorScheme: 'dark' });
+	await expect(html).toHaveAttribute('data-theme', 'dark');
+});
