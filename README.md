@@ -23,12 +23,20 @@ pnpm install
 pnpm dev
 ```
 
-`http://localhost:4321` にアクセスすると確認できます。
+`http://localhost:4321/japanese-it-conferences-with-support/` にアクセスすると確認できます。
 
 ビルドできることを確認する場合は、次のコマンドを実行します。
 
 ```sh
 pnpm build
+```
+
+## E2Eテスト
+本番と同じサブパスでビルド結果を配信し、ファイルの404・favicon・OGPなどを確認します。PRの作成時とデプロイ前にも実行され、失敗するとデプロイされません。
+
+```sh
+pnpm exec playwright install chromium # 初回のみ
+pnpm test:e2e
 ```
 
 ## カンファレンス掲載の追加
