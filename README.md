@@ -7,8 +7,8 @@
 自分の知ってる範囲でしかないので何かあればご意見いただきたいです。
 
 ## Requirements 
-* Node.js v22.16.0
-* pnpm v10.11.1
+* Node.js v24.24.0
+* pnpm v10.26.1
 
 ## ローカルで開発する方法
 依存関係をインストールします。
@@ -70,4 +70,4 @@ pnpm test:e2e
 
 初回のみ **Settings → Actions → General → Workflow permissions** で GitHub Actions に pull request の作成を許可する。ワークフローは自動マージしない。既存掲載と同一のデータはスキップし、同じ支援に異なる内容がある場合はエラーにする。募集終了など既存データの修正は別途レビューする。
 
-ローカル（Node.js 22.16.0）でスクリプトをテスト: `node --experimental-strip-types --test scripts/add-conference.test.mts`
+ローカルでスクリプトをテスト: `node --test scripts/add-conference.test.mts`
