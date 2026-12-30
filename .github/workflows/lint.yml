@@ -1,0 +1,26 @@
+name: Lint & Format
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      # 書式の問題も一度に分かるよう、lintが失敗しても確認する
+      - name: Format
+        run: pnpm format:check
+        if: ${{ !cancelled() }}
