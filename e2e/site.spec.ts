@@ -70,6 +70,7 @@ for (const width of [320, 390, 768]) {
 		await page.goto('./');
 		const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
 		expect(pageWidth).toBeLessThanOrEqual(width);
+		await expect(page.getByRole('link', { name: 'GitHubリポジトリを開く' })).toBeInViewport({ ratio: 1 });
 
 		const lastHeader = page.locator('thead th').last();
 		await lastHeader.scrollIntoViewIfNeeded();

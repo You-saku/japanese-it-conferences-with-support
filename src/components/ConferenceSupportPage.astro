@@ -1,12 +1,25 @@
 ---
 import conferences from '../data/conferences.json';
+
+const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.png`;
 ---
 
 <div id="container">
 	<main class="page">
 		<section class="hero box">
 			<div class="hero-copy">
-				<p class="eyebrow">Japanese IT Conferences With Support</p>
+				<div class="hero-top">
+					<p class="eyebrow">Japanese IT Conferences With Support</p>
+					<a
+						class="icon-button"
+						href="https://github.com/You-saku/japanese-it-conferences-with-support"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="GitHubリポジトリを開く"
+					>
+						<img src={githubIcon} alt="" width="28" height="28" />
+					</a>
+				</div>
 				<h1>参加支援がある日本のITカンファレンス</h1>
 				<p class="lead">参加支援や学生向けチケットのあるカンファレンスを、ひと目で追える形でまとめています。</p>
 			</div>
@@ -14,24 +27,6 @@ import conferences from '../data/conferences.json';
 			<div class="hero-meta">
 				<p class="current-time-label">現在時刻</p>
 				<p class="current-time" data-current-time>--</p>
-				<div class="action-row">
-					<a
-						class="button"
-						href="https://github.com/You-saku/japanese-it-conferences-with-support"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						GitHub
-					</a>
-					<a
-						class="subtle-link"
-						href="https://github.com/You-saku/japanese-it-conferences-with-support/issues"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						追加・修正を送る
-					</a>
-				</div>
 			</div>
 		</section>
 
@@ -109,7 +104,6 @@ import conferences from '../data/conferences.json';
 		--surface-soft: #f3f8f4;
 		--border-soft: #d3e2d8;
 		--accent: #2f6b57;
-		--accent-strong: #245444;
 		--heart: #e58a72;
 	}
 
@@ -148,8 +142,16 @@ import conferences from '../data/conferences.json';
 		align-items: end;
 	}
 
+	.hero-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 12px;
+	}
+
 	.eyebrow {
-		margin: 0 0 12px;
+		margin: 0;
 		font-size: 0.85rem;
 		font-weight: 700;
 		letter-spacing: 0.08em;
@@ -191,40 +193,24 @@ import conferences from '../data/conferences.json';
 		line-height: 1.5;
 	}
 
-	.action-row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 12px;
-		margin-top: 20px;
-	}
-
-	.button,
-	.subtle-link {
+	.icon-button {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		padding: 12px 16px;
-		border-radius: 12px;
-		text-decoration: none;
+		flex-shrink: 0;
+		width: 48px;
+		height: 48px;
+		border: 1px solid var(--border-soft);
+		border-radius: 50%;
+		background: var(--surface);
 		transition: background-color 0.2s ease;
 	}
 
-	.button {
-		color: white;
-		background: var(--accent);
+	.icon-button img {
+		object-fit: contain;
 	}
 
-	.subtle-link {
-		color: var(--accent);
-		background: var(--surface);
-		box-shadow: inset 0 0 0 1px var(--border-soft);
-	}
-
-	.button:hover {
-		background: var(--accent-strong);
-	}
-
-	.subtle-link:hover {
+	.icon-button:hover {
 		background: var(--page);
 	}
 
