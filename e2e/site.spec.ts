@@ -71,6 +71,7 @@ for (const width of [320, 390, 768]) {
 		const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
 		expect(pageWidth).toBeLessThanOrEqual(width);
 		await expect(page.getByRole('link', { name: 'GitHubリポジトリを開く' })).toBeInViewport({ ratio: 1 });
+		await expect(page.locator('[data-theme-toggle]')).toBeInViewport({ ratio: 1 });
 
 		const lastHeader = page.locator('thead th').last();
 		await lastHeader.scrollIntoViewIfNeeded();
@@ -116,3 +117,21 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		expect(ratios.filter(({ ratio }) => ratio < 4.5)).toEqual([]);
 	});
 }
+
+test('ボタンでテーマを切り替えられ、再読み込みしても保持される', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'light' });
+	await page.goto('./');
+	const html = page.locator('html');
+	await expect(html).toHaveAttribute('data-theme', 'light');
+
+	await page.getByRole('button', { name: 'ダークモードに切り替える' }).click();
+	await expect(html).toHaveAttribute('data-theme', 'dark');
+	await page.reload();
+	await expect(html).toHaveAttribute('data-theme', 'dark');
+
+	// OSと同じ設定に戻すと、再びOSの変更に追従する
+	await page.getByRole('button', { name: 'ライトモードに切り替える' }).click();
+	await expect(html).toHaveAttribute('data-theme', 'light');
+	await page.emulateMedia({ colorScheme: 'dark' });
+	await expect(html).toHaveAttribute('data-theme', 'dark');
+});
