@@ -10,7 +10,8 @@ export default defineConfig({
 	use: { baseURL: pageUrl, trace: 'retain-on-failure' },
 	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 	webServer: {
-		command: 'pnpm build && pnpm preview --port 4329',
+		// --ignore-lock: AIエージェントから実行したとき、previewが自動でバックグラウンド化されるのを防ぐ
+		command: 'pnpm build && pnpm preview --port 4329 --ignore-lock',
 		// ページのパスを待つとbaseの設定ミスがタイムアウトになるため、ポートだけを待つ
 		port: 4329,
 		reuseExistingServer: false,
