@@ -1,13 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-	<defs>
-		<linearGradient id="g" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse">
-			<stop stop-color="#3245ff" />
-			<stop offset="1" stop-color="#bc52ee" />
-		</linearGradient>
-	</defs>
-	<rect width="64" height="64" rx="15" fill="url(#g)" />
+	<rect width="64" height="64" rx="15" fill="#2f6b57" />
 	<g transform="rotate(-10 32 32)">
-		<path fill="#fff" d="M12 16h40a4 4 0 0 1 4 4v6a6 6 0 0 0 0 12v6a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4v-6a6 6 0 0 0 0-12v-6a4 4 0 0 1 4-4Z" />
-		<path fill="#7a4bf6" d="M32 43.5C25 38.500 20.500 34.500 20.500 29a6.200 6.200 0 0 1 11.500-3.200A6.200 6.200 0 0 1 43.500 29c0 5.500-4.500 9.500-11.500 14.500Z" />
+		<path fill="#f3f8f4" d="M12 16h40a4 4 0 0 1 4 4v6a6 6 0 0 0 0 12v6a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4v-6a6 6 0 0 0 0-12v-6a4 4 0 0 1 4-4Z" />
+		<path fill="#e58a72" d="M32 43.5C25 38.500 20.500 34.500 20.500 29a6.200 6.200 0 0 1 11.500-3.200A6.200 6.200 0 0 1 43.500 29c0 5.500-4.500 9.500-11.500 14.500Z" />
 	</g>
 </svg>
