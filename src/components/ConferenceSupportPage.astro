@@ -97,6 +97,7 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 <style>
 	/* 応援してもらえる安心感を、淡いグリーンとコーラルで表す。design/ogp.html と favicon.svg も同じ色 */
 	:root {
+		color-scheme: light dark;
 		--text-strong: #24433a;
 		--text-muted: #50635c;
 		--page: #e6f0e9;
@@ -105,6 +106,23 @@ const githubIcon = `${import.meta.env.BASE_URL}images/GitHub_Invertocat_Black.pn
 		--border-soft: #d3e2d8;
 		--accent: #2f6b57;
 		--heart: #e58a72;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--text-strong: #e6f0e9;
+			--text-muted: #b0c2b9;
+			--page: #14201b;
+			--surface: #1d2c26;
+			--surface-soft: #263830;
+			--border-soft: #3a5046;
+			--accent: #8fcbb1;
+		}
+
+		/* 黒いアイコンを白くする */
+		.icon-button img {
+			filter: invert(1);
+		}
 	}
 
 	:global(body) {
